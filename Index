@@ -1,0 +1,23 @@
+        };
+
+        function createFlower(x, y) {
+            const flower = document.createElement('div');
+            flower.className = 'flower';
+            
+            // Pick a random flower icon
+            flower.innerText = flowers[Math.floor(Math.random() * flowers.length)];
+            
+            // Position it centered on the click
+            flower.style.left = `${x - 20}px`;
+            flower.style.top = `${y - 20}px`;
+
+            document.body.appendChild(flower);
+
+            // Remove from DOM after animation finishes to keep it performant
+            setTimeout(() => {
+                flower.remove();
+            }, 1000);
+        }
+    </script>
+</body>
+</html>
